@@ -1,0 +1,267 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+	<style>
+		body{
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			margin-top:30px;
+			background:#111;
+		}
+
+		#block{
+			width:300px;
+			height:500px;
+			border-radius:20px;
+			background:black;
+			position:relative;
+			overflow:hidden;
+		}
+
+		/* progress bars */
+		#d1,#d2{
+			width:140px;
+			height:3px;
+			border-radius:2px;
+			background-color:grey;
+			position:absolute;
+			top:10px;
+		}
+		#d1{ left:7px; }
+		#d2{ right:7px; }
+
+		/* story image */
+		#story{
+			width:100%;
+			height:100%;
+			object-fit:cover;
+		}
+
+		/* click areas */
+		#leftBtn,#rightBtn{
+			position:absolute;
+			top:0;
+			width:50%;
+			height:100%;
+			z-index:5;
+			cursor:pointer;
+		}
+		#leftBtn{ left:0; }
+		#rightBtn{ right:0; }
+
+		/* iPhone home indicator */
+		#home{
+			position:absolute;
+			bottom:10px;
+			left:50%;
+			transform:translateX(-50%);
+			width:120px;
+			height:5px;
+			background:#ccc;
+			border-radius:10px;
+			opacity:0.8;
+		}
+	</style>
+</head>
+
+<body>
+
+<div id="block">
+
+	<div id="d1"></div>
+	<div id="d2"></div>
+
+	<img id="story" src="https://images.unsplash.com/photo-1526512340740-9217d0159da9?fm=jpg&q=60&w=3000&auto=format&fit=crop">
+
+	<div id="home"></div>
+
+	<div id="leftBtn" onclick="leftClick()"></div>
+	<div id="rightBtn" onclick="rightClick()"></div>
+
+</div>
+
+<script>
+	let img = [
+	"https://images.unsplash.com/photo-1526512340740-9217d0159da9?fm=jpg&q=60&w=3000&auto=format&fit=crop",
+	"https://img.freepik.com/free-photo/vertical-shot-pathway-middle-tall-trees-forest_181624-46334.jpg"
+	];
+
+	let count = 0;
+
+	let story = document.getElementById("story");
+	let d1 = document.getElementById("d1");
+	let d2 = document.getElementById("d2");
+
+	function feruza(){
+		if(count == 0){
+			d1.style.background = "white";
+			d2.style.background = "grey";
+		}else{
+			d1.style.background = "grey";
+			d2.style.background = "white";
+		}
+	}
+
+	function rightClick(){
+		count++;
+		if(count >= img.length){
+			count = 0;
+		}
+		story.src = img[count];
+		feruza();
+	}
+
+	function leftClick(){
+		count--;
+		if(count < 0){
+			count = img.length - 1;
+		}
+		story.src = img[count];
+		feruza();
+	}
+</script>
+
+</body>
+</html> -->
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>Story</title>
+	<style>
+		body{
+			display:flex;
+			justify-content:center;
+			align-items:center;
+			height:100vh;
+			background:white;
+		}
+
+		#block{
+			width:300px;
+			height:500px;
+			border-radius:25px;
+			background:black;
+			position:relative;
+			overflow:hidden;
+			
+		}
+
+		
+		#bars{
+			position:absolute;
+			top:10px;
+			left:10px;
+			right:10px;
+			display:flex;
+			gap:5px;
+			z-index:10;
+		}
+
+		.bar{
+			flex:1;
+			height:3px;
+			border-radius:2px;
+		}
+
+		.active{
+			background:white;
+		}
+
+		#story{
+			width:85%;
+			height:85%;
+			object-fit:cover;
+			border-radius:15px;
+			position:absolute;
+			top:50%;
+			left:50%;
+			transform:translate(-50%,-50%);
+		}
+
+		#home{
+			position:absolute;
+			bottom:10px;
+			left:50%;
+			transform:translateX(-50%);
+			width:100px;
+			height:5px;
+			background:#ccc;
+			border-radius:10px;
+		}
+
+		#leftBtn,#rightBtn{
+			position:absolute;
+			top:5px;
+			width:50%;
+			height:100%;
+			cursor:pointer;
+			z-index:5;
+		}
+
+		#leftBtn{left:0;}
+		#rightBtn{right:0;}
+	</style>
+</head>
+
+<body>
+
+<div id="block">
+
+	<div id="bars">
+		<div class="bar active" id="b1"></div>
+		<div class="bar" id="b2"></div>
+	</div>
+
+	<img id="story" src="https://images.unsplash.com/photo-1526512340740-9217d0159da9?fm=jpg&q=60&w=3000&auto=format&fit=crop">
+
+	<div id="home"></div>
+
+	<div id="leftBtn" onclick="leftClick()"></div>
+	<div id="rightBtn" onclick="rightClick()"></div>
+
+</div>
+
+<script>
+	let img = [
+	"https://images.unsplash.com/photo-1526512340740-9217d0159da9?fm=jpg&q=60&w=3000&auto=format&fit=crop",
+	"https://img.freepik.com/free-photo/vertical-shot-pathway-middle-tall-trees-forest_181624-46334.jpg"
+	];
+
+	let count = 0;
+	let story = document.getElementById("story");
+	let b1 = document.getElementById("b1");
+	let b2 = document.getElementById("b2");
+
+	function updateBars(){
+		if(count === 0){
+			b1.classList.add("active");
+			b2.classList.remove("active");
+		}else{
+			b1.classList.remove("active");
+			b2.classList.add("active");
+		}
+	}
+
+	function rightClick(){
+		count++;
+		if(count >= img.length){
+			count = 0;
+		}
+		story.src = img[count];
+		updateBars();
+	}
+
+	function leftClick(){
+		count--;
+		if(count < 0){
+			count = img.length - 1;
+		}
+		story.src = img[count];
+		updateBars();
+	}
+</script>
+
+</body>
+</html>
